@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-ZW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101214">
+<meta name="robots" content="noindex,nofollow">
+<title>Martcosy Construction · Builders in Harare &amp; Ruwa, Zimbabwe</title>
+<meta name="description" content="Explore a house in 3D, see Martcosy construction projects across Zimbabwe and get a quote for your home, commercial building or civil works. Based in Ruwa since 2003.">
+<meta property="og:title" content="Martcosy Construction · Building Zimbabwe">
+<meta property="og:description" content="Explore a house in 3D from its foundation to the finished home.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/finished.webp" fetchpriority="high">
+<link rel="preload" as="font" href="fonts/anton.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<header id="header">
+ <div class="wrap nav-inner">
+   <a class="brand" href="#home" aria-label="Martcosy Construction home"><img src="mark.svg" width="52" height="44" alt=""><span>MARTCOSY<small>CONSTRUCTION</small></span></a>
+   <nav id="primary" aria-label="Main">
+    <a href="#home" aria-current="location">Home</a>
+    <a href="#model" class="mobile-model">Explore in 3D</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+   </nav>
+   <div class="head-actions"><button class="btn orange top-quote" data-quote><svg class="ic"><use href="icons.svg#quote"/></svg>Get a Quote</button><button class="menu" aria-expanded="false" aria-controls="primary" aria-label="Open navigation"><i></i><i></i></button></div>
+ </div>
+</header>
+<main id="main">
+ <section id="home" class="hero" aria-labelledby="home-h">
+  <div class="scene" id="scene">
+    <img class="scene-img on" fetchpriority="high" data-image="finished" src="assets/finished.webp" width="1750" height="899" alt="Concept view of a contemporary double-storey home with a cantilevered roof, stone chimney and illuminated garden steps at dusk">
+    <img class="scene-img" data-image="structure" alt="The same design with the concrete frame and brickwork exposed" hidden>
+    <img class="scene-img" data-image="blueprint" alt="An architectural line drawing of the house concept" hidden>
+    <div class="shade"></div>
+    <button class="pin pin-a" data-feature="0" aria-label="Explore the overhang" aria-expanded="false"><span></span></button>
+    <button class="pin pin-b" data-feature="1" aria-label="Explore the stonework" aria-expanded="false"><span></span></button>
+    <button class="pin pin-c" data-feature="2" aria-label="Explore the glazing" aria-expanded="false"><span></span></button>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Ruwa, Zimbabwe <b> / </b> Est. 2003</p>
+      <h1 id="home-h"><span>Building</span> <span>Zimbabwe<span class="accent">.</span></span></h1>
+      <p class="intro">Residential, commercial and industrial construction across Zimbabwe, from foundations to finishes.</p>
+      <div class="cta"><a href="#model" class="btn orange model-link"><svg class="ic"><use href="icons.svg#cube"/></svg>Explore in 3D</a><a href="#projects" class="btn ghost">View Projects</a></div>
+    </div>
+    <div class="hero-base">
+      <a href="#model" class="scroll-link" aria-label="Scroll to explore in 3D"><span class="mouse" aria-hidden="true"></span><span>Scroll to explore</span></a>
+      <div class="views" role="group" aria-label="Architectural concept views">
+       <div class="view-copy"><span>Concept view</span><strong id="mode-name" aria-live="polite">Finished</strong></div>
+       <button class="view" data-mode="finished" aria-label="Show finished concept" aria-pressed="true"><img src="assets/finished-small.webp" alt=""></button>
+       <button class="view" data-mode="structure" aria-label="Show structure concept" aria-pressed="false"><img src="assets/structure-small.webp" alt=""></button>
+       <button class="view" data-mode="blueprint" aria-label="Show blueprint concept" aria-pressed="false"><img src="assets/blueprint-small.webp" alt=""></button>
+      </div>
+    </div>
+  </div>
+  <aside id="feature" hidden><button aria-label="Close detail" class="x"><svg class="ic"><use href="icons.svg#cross"/></svg></button><h3></h3><p></p></aside>
+ </section>
+ <section class="model" id="model" aria-labelledby="model-h">
+  <div class="wrap model-grid">
+    <div class="model-info">
+      <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Interactive concept</p>
+      <h2 id="model-h">Inside the build<span class="accent">.</span></h2>
+      <p class="lead">Take the house apart, layer by layer.</p>
+      <div class="stage-list" role="group" aria-label="3D construction phase">
+        <button data-stage="0" aria-pressed="false"><svg class="ic"><use href="icons.svg#slab"/></svg>Foundation</button>
+        <button data-stage="1" aria-pressed="false"><svg class="ic"><use href="icons.svg#frame"/></svg>Structure</button>
+        <button data-stage="2" aria-pressed="true"><svg class="ic"><use href="icons.svg#cube"/></svg>Finished</button>
+        <button data-stage="3" aria-pressed="false"><svg class="ic"><use href="icons.svg#layers"/></svg>Exploded</button>
+      </div>
+      <p id="stage-text" aria-live="polite">Glass panels, timber screens and a stone chimney complete this two-storey home.</p>
+    </div>
+    <div class="viewer" id="viewer">
+     <div id="render" role="group" tabindex="0" aria-label="Interactive 3D house. Drag or use arrow keys to rotate. Use plus and minus to zoom."></div>
+     <div id="model-loader"><img src="mark.svg" alt="" width="42">Preparing 3D model</div>
+     <div class="vtools">
+       <button class="tool" id="rotate" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false"><svg class="ic"><use href="icons.svg#rotate"/></svg></button>
+       <button class="tool" id="zoomin" title="Zoom in" aria-label="Zoom in"><svg class="ic"><use href="icons.svg#plus"/></svg></button>
+       <button class="tool" id="zoomout" title="Zoom out" aria-label="Zoom out"><svg class="ic"><use href="icons.svg#minus"/></svg></button>
+       <button class="tool" id="reset" title="Reset view" aria-label="Reset view"><svg class="ic"><use href="icons.svg#reset"/></svg></button>
+       <button class="tool" id="expand" title="Expand model" aria-label="Expand model" aria-pressed="false"><svg class="ic"><use href="icons.svg#expand"/></svg></button>
+     </div>
+     <span class="vhelp"><svg class="ic"><use href="icons.svg#rotate"/></svg><span>Drag to rotate</span></span>
+    </div>
+  </div>
+ </section>
+ <section id="services" class="light section">
+  <div class="wrap">
+   <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Our services</p>
+   <h2>What we build<span class="accent">.</span></h2>
+   <div class="service-layout">
+    <div class="service-photo"><img id="service-image" src="assets/work-04.webp" loading="lazy" width="1520" height="1140" alt="A modern home in Ruwa nearing completion"></div>
+    <div class="services" id="service-list"></div>
+   </div>
+  </div>
+ </section>
+ <section id="projects" class="section dark">
+  <div class="wrap">
+   <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>On site with Martcosy</p>
+   <div class="project-top">
+    <h2>Our projects<span class="accent">.</span></h2>
+    <div class="filter" role="group" aria-label="Filter projects">
+     <button aria-pressed="true">All</button><button aria-pressed="false">Residential</button><button aria-pressed="false">Commercial</button><button aria-pressed="false">Civil &amp; structural</button>
+    </div>
+   </div>
+   <div class="gallery"></div>
+   <div class="more"><button class="btn ghost" id="more"><svg class="ic"><use href="icons.svg#plus"/></svg>Show more projects</button></div>
+  </div>
+ </section>
+ <section id="about" class="light">
+  <div class="about-story wrap section">
+   <div>
+    <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>About Martcosy</p>
+    <h2>Our roots in Ruwa<span class="accent">.</span></h2>
+    <p class="story">We started building homes in Ruwa in 2003. Today our crews work across Zimbabwe, from family homes and extensions to commercial blocks and industrial structures.</p>
+    <p class="story">Your project starts with a site visit and a review of your plans. We agree on the scope, prepare the site and supervise the build. Before handover, we walk through the work with you and check the finishes against your plans.</p>
+    <div class="figures"><div><b>2003</b><span>Established in Ruwa</span></div><div><b>500<span class="accent">+</span></b><span>Completed projects</span></div></div>
+   </div>
+   <figure><img loading="lazy" src="assets/work-09.webp" width="1520" height="1140" alt="Martcosy crew preparing foundation trenches in Zimbabwe"><figcaption>Groundworks on a residential site</figcaption></figure>
+  </div>
+ </section>
+ <section class="contact" id="contact">
+  <div class="wrap">
+   <div><p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Contact our team</p>
+    <h2>Start your project<span class="accent">.</span></h2>
+    <p>Tell us what you have in mind and where you want to build.</p>
+    <div class="cta"><button class="btn orange" data-quote>Get a Quote</button><a class="btn ghost" href="https://wa.me/263714077623?text=Hello%20Martcosy%20Construction%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="icons.svg#wa"/></svg>WhatsApp</a></div>
+   </div>
+   <address>
+    <div><svg class="ic"><use href="icons.svg#phone"/></svg><p><a href="tel:+263773536874">+263 773 536 874</a><br><a href="tel:+263779023063">+263 779 023 063</a></p></div>
+    <div><svg class="ic"><use href="icons.svg#mail"/></svg><p><a href="mailto:info@martcosyconstruction.co.zw">info@martcosyconstruction.co.zw</a></p></div>
+    <div><svg class="ic"><use href="icons.svg#loc"/></svg><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Martcosy+Construction+Damafalls+Zimbabwe" target="_blank" rel="noopener noreferrer">Stand 21764, Damafalls Industrial Area<br>Ruwa, Zimbabwe</a><span>Mon–Fri 8am–5pm · Sat 8am–2pm</span></p></div>
+   </address>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><a href="#home" aria-label="Back to home"><img src="assets/martcosy.png" width="96" height="71" alt="Martcosy Construction"></a><p>© 2026 Martcosy Construction</p><button id="copy"><svg class="ic"><use href="icons.svg#link"/></svg><span>Copy site link</span></button></div></footer>
+<dialog id="quote" aria-labelledby="quote-title">
+ <div class="modal-body">
+  <button class="x" data-dismiss aria-label="Close quote form"><svg class="ic"><use href="icons.svg#cross"/></svg></button>
+  <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Martcosy Construction</p>
+  <h2 id="quote-title">Get a quote<span class="accent">.</span></h2>
+  <form id="brief">
+   <label>Your name<input name="fullName" autocomplete="name" placeholder="Full name" required maxlength="100" pattern=".*\S.*"></label>
+   <label>Project type<select name="service" required><option value="">Select a service</option></select></label>
+   <label>Site location<input name="location" placeholder="Suburb and town" required maxlength="150" pattern=".*\S.*"></label>
+   <label>Project details <small>(optional)</small><textarea name="details" placeholder="Approximate size, timing or plans you have ready" rows="3" maxlength="950"></textarea></label>
+   <div class="send-row">
+    <button class="btn orange" type="submit" value="wa"><svg class="ic"><use href="icons.svg#wa"/></svg>WhatsApp</button>
+    <button class="btn line" type="submit" value="email"><svg class="ic"><use href="icons.svg#mail"/></svg>Email</button>
+   </div>
+   <p class="hint">Review your request in WhatsApp or your email app before sending.</p>
+   <div id="draft" hidden><p>Your request is ready. If the app didn’t open, copy it and send it to the team.</p><button type="button" id="copy-brief">Copy request</button></div>
+  </form>
+ </div>
+</dialog>
+<dialog id="lightbox" aria-labelledby="light-title">
+ <button class="x" data-dismiss aria-label="Close photograph"><svg class="ic"><use href="icons.svg#cross"/></svg></button>
+ <figure><img id="light-image" alt=""><figcaption><div><span id="light-category"></span><h3 id="light-title"></h3></div><div class="paging"><button class="tool" aria-label="Previous photograph" id="prev"><svg class="ic"><use href="icons.svg#prev"/></svg></button><button class="tool" aria-label="Next photograph" id="next"><svg class="ic"><use href="icons.svg#next"/></svg></button></div></figcaption></figure>
+</dialog>
+</body>
+</html>
