@@ -10,15 +10,17 @@ const palettes={
  oak:0x9f5c33, teak:0x693f29, pine:0xd89652, metal:0x282725, black:0x131b23,
  glass:0x375364, window:0x6e8a99, gold:0xffbd5f, light:0xffdea0, warm:0xe89a4c,
  seat:0xd4b995, stone:0xa2937d, leaf:0x7c863d, fern:0x35482b, rail:0x8ca8b4,
- brick:0xb7603f, steel:0x645346, shadow:0x101a1a, orange:0xff752e, water:0x477879
+ brick:0xb7603f, steel:0x645346, shadow:0x101a1a, orange:0xff752e, water:0x477879,
+ zinc:0x38434b, seam:0x687681, clay:0xcc6845, mortar:0xe7b999, sand:0xe6c8a2, slate:0x434e5c, ivory:0xf5ebda, coal:0x262c37, bronze:0xbe7954, walnut:0x773f2e, darkroof:0x2b3039
 };
-const descriptions=[
- 'Footings and ground beams mark out the rooms and carry the weight of the house into the ground.',
- 'Columns carry the floor plates and roof. The open bays show where glazing and brickwork will go.',
- 'Glass panels, timber screens and a stone chimney complete this two-storey home.',
- 'The roof, upper rooms and floor slab lift apart to reveal the layout and supporting frame.'
-];
-function design(){
+function preferences(){
+ const selected=key=>document.querySelector('[data-'+key+'][aria-pressed=true]').dataset[key];
+ return {floors:Number(selected('floors')),roof:selected('roof'),finish:selected('finish')};
+}
+function design({floors,roof,finish}){
+ const single=floors===1;
+ const pitched=roof==='pitched';
+ const wall={sand:'sand',brick:'clay',slate:'slate'}[finish];
  const boxes=[];
  let seed=9443;
  function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -103,8 +105,29 @@ function design(){
      for(let i=0;i<4;i++)add(level,1,'base',x,y+.223,z-d/2+d*(.2+i*.2),w-.36,.008,.023);
    }
  }
- slab(2,-.36,4.31,-1,16.64,9.6,false);
- slab(4,1.93,7.73,-.88,12.13,10,true);
+ slab(2,-.36,4.31,-1,16.64,9.6,single&&!pitched);
+ if(!single) slab(4,1.93,7.73,-.88,12.13,10,!pitched);
+ // A pair of standing-seam roof planes with fitted gables, ridge cap and eave trims.
+ if(pitched){
+   const level=single?2:4,cx=single?-.38:1.91,cy=single?4.53:7.96,cz=-.92;
+   const w=single?16.95:12.58,run=5.18,rise=2.34;
+   const slope=Math.atan2(rise,run),length=Math.hypot(run,rise);
+   const metal=finish==='brick'?'darkroof':finish==='slate'?'slate':'zinc';
+   const roofPart=(...a)=>add(level,0,...a);
+   for(const side of [-1,1]){
+     roofPart(metal,cx,cy+rise/2,cz+side*run/2,w,.148,length,1,'box',slope*side);
+     roofPart('black',cx,cy-.012,cz+side*run,w+.04,.19,.1);
+     const bays=Math.round(w/.6);
+     for(let i=0;i<=bays;i++){
+       roofPart('seam',cx-w/2+i*w/bays,cy+.079+rise/2,cz+side*(run/2+.038),.034,.049,length,1,'box',slope*side);
+     }
+     for(let i=0;i<32;i++){
+       const h=(rise-.14)/32;
+       roofPart(wall,cx+side*(w/2-.53),cy+(i+.5)*h,cz,.2,h+.004,2*run*(1-(i+.48)/32)*.96,i%2?.93:1);
+     }
+   }
+   roofPart('graphite',cx,cy+rise+.08,cz,w+.085,.16,.21);
+ }
  slab(2,-6.45,4.45,-1.18,4.94,9.78,true);
  // Low roof screen over the left-hand wing
  for(let i=0;i<11;i++)add(2,1,'teak',-8.28+i*.39,4.83,-.86,.13,.29,7.57);
@@ -121,7 +144,7 @@ function design(){
   }
   for(const h of [.052,2.95])add(level,1,'black',(x1+x2)/2,y+h,(z1+z2)/2,side?.12:Math.abs(x2-x1),.09,side?Math.abs(z2-z1):.12);
  }
- for(let floor=0;floor<=1;floor++){
+ for(let floor=0;floor<floors;floor++){
   const L=1+floor*2,y=floor?4.5:1.1,left=floor?-3.68:-7.4;
   const fit=(m,...a)=>add(L,1,m,...a),raw=(m,...a)=>add(L,3,m,...a);
   for(const x of cols){
@@ -159,12 +182,24 @@ function design(){
   for(let j=0;j<7;j++)fit('oak',6.71,y+1.5,-.88+j*.15,.35,3,.077,.8+rnd()*.4);
   // Stone chimney, repeated in each storey to let the levels lift apart.
   add(L,0,'base',7.57,y+1.64,-1.59,1.26,3.48,1.65);
-  const high=floor?4.21:3.38;
+  const top=floor===floors-1, high=top?(pitched?6.17:4.21):3.38;
   fit('stone',7.61,y+high/2,-1.59,1.36,high,1.8);
-  for(let j=0;j<(floor?16:13);j++)for(let k=0;k<3;k++){
+  for(let j=0;j<Math.floor(high/.26);j++)for(let k=0;k<3;k++){
    const c=.61+rnd()*.55;
    fit('stone',7.16+k*.46,y+.125+j*.26,-.68,.446,.237,.1,c);
    fit('stone',8.298,y+.125+j*.26,-2.2+k*.6,.11,.24,.58,c);
+  }
+  // Broad, interchangeable rainscreen panels make the selected finish visible from the garden.
+  const panelX=floor?-2.88:-3.65;
+  fit(wall,panelX,y+1.51,2.406,1.55,3.01,.21);
+  fit('metal',panelX-.788,y+1.51,2.45,.044,3.015,.182);
+  if(finish==='brick'){
+    for(let j=0;j<17;j++){
+      fit('mortar',panelX,y+.15+j*.176,2.516,1.55,.012,.017);
+      for(let i=0;i<4;i++)fit('mortar',panelX-.728+i*.384+(j%2)*.19,y+.075+j*.176,2.516,.012,.162,.017);
+    }
+  }else{
+    for(let n=0;n<4;n++)fit('graphite',panelX,y+.59+n*.6,2.517,1.55,.014,.012);
   }
   // Furnishings behind the glass
   fit('pave',3.3,y+.035,.31,4.85,.045,2.97);
@@ -183,14 +218,14 @@ function design(){
   for(let j=0;j<7;j++)raw('brick',6.27,y+.15+j*.31,-3.48,.27,.285,2.5,.85+rnd()*.24);
   raw('brick',-.4,y+1.2,-1.49,3.4,2.4,.18);
  }
- add(3,1,'graphite',7.59,8.81,-1.59,1.54,.16,2.02);
+ add(single?1:3,1,'graphite',7.59,(single?5.4:8.8)+(pitched?1.96:0),-1.59,1.54,.16,2.02);
  // Scaffolding and masonry are removed when the facade is fitted.
  for(let j=0;j<3;j++){
   const z=-3.92+j*1.41;
-  for(const x of [8.49,9.35])add(0,3,'steel',x,4.18,z,.055,8.5,.055);
-  for(let t=0;t<5;t++)add(0,3,'steel',8.92,.84+1.72*t,z,.94,.055,.06);
+  for(const x of [8.49,9.35])add(0,3,'steel',x,single?2.49:4.18,z,.055,single?5.08:8.5,.055);
+  for(let t=0;t<(single?3:5);t++)add(0,3,'steel',8.92,.84+1.72*t,z,.94,.055,.06);
  }
- for(let j=0;j<5;j++){
+ for(let j=0;j<(single?3:5);j++){
   const y=.89+j*1.72;
   add(0,3,'oak',8.9,y,-2.51,.85,.093,3.07);
   add(0,3,'steel',9.35,y+.82,-2.51,.055,.05,3);
@@ -201,17 +236,27 @@ function design(){
    add(0,3,'brick',4.78,1.268+i*.32,2.05,2.65,.3,.285,.92+i%2*.11);
  }
  for(let i=0;i<4;i++)add(0,3,'brick',-3+i*.5,.3,4.65,.44,.56,1.07,.9+i*.04);
- for(let i=0;i<6;i++)add(0,3,'steel',-.65+i*1.22,8.17,-5,.05,.57,.05);
+ for(let i=0;i<6;i++)add(0,3,'steel',-.65+i*1.22,single?4.75:8.17,-5,.05,.57,.05);
+ if(!single){
  // Frameless balcony
  for(let i=0;i<9;i++)add(3,1,'rail',-3.12+i*1.265,5.04,3.64,1.254,1.1,.044);
  add(3,1,'metal',1.94,5.61,3.64,11.39,.045,.047);
  for(let j=0;j<3;j++)add(3,1,'rail',7.623,5.04,3.01-j*1.19,.038,1.1,1.18);
  add(3,1,'metal',7.623,5.61,1.846,.043,.045,3.57);
+ }
  // Entrance canopy to the left, timber pivot door
  for(let i=0;i<3;i++)add(1,1,'teak',-6.53+i*.45,2.48,2.35,.44,2.83,.13,.86+rnd()*.3);
  add(1,1,'metal',-5.64,2.39,2.51,.052,1.29,.052);
  for(let j=0;j<5;j++)add(0,1,'cement',-6.1,.98-j*.19,3.67+j*.31,2.25,.195,.35);
  for(const [x,z] of [[-7,2.67],[-5,2.67],[.3,2.67],[6.5,2.67]])add(0,1,'warm',x,1.14,z,.2,.08,.2);
+ const finishes={
+  sand:{stone:'stone',plaster:'ivory'},
+  brick:{stone:'clay',plaster:'sand',oak:'walnut',slab:'ivory',teak:'coal'},
+  slate:{stone:'slate',plaster:'graphite',slab:'slate',teak:'bronze',oak:'pine',rail:'window'}
+ }[finish];
+ for(const part of boxes){
+  if(part.level>0&&part.material in finishes)part.material=finishes[part.material];
+ }
  return boxes;
 }
 const present=(mode,s,level)=>s===0 ? level===0 && (mode===0 || mode===2) : mode===0 || (mode===1&&s>=2)||(mode===2&&s===0)||(mode===3&&s===1)||(mode===4&&s>0);
@@ -238,7 +283,10 @@ function webgl(canvas,box,gl){
  };
  const groups=new Map();
  const tmp=new T.Object3D(),color=new T.Color();
- box.forEach(part=>{
+ function rebuild(parts){
+ groups.forEach(({mesh})=>{scene.remove(mesh);mesh.dispose()});
+ groups.clear();
+ parts.forEach(part=>{
    const {level,mode,geometry,material}=part;
    const style=['gold','warm','light'].includes(material)?'glow':(['glass','rail'].includes(material)?material:'solid');
    const key=[level,mode,geometry,style].join('/');
@@ -258,6 +306,8 @@ function webgl(canvas,box,gl){
    g.mesh=mesh;
    scene.add(mesh);
  });
+ oldStage=-1;
+ }
  // The soft study shadow grounds the site section without an opaque environment.
  const stamp=document.createElement('canvas');stamp.width=stamp.height=128;
  const pen=stamp.getContext('2d'),grad=pen.createRadialGradient(64,64,0,64,64,64);
@@ -266,7 +316,9 @@ function webgl(canvas,box,gl){
  sh.rotation.x=-Math.PI/2;sh.position.y=-1.5;scene.add(sh);
  renderer.shadowMap.autoUpdate=false;
  let oldStage=-1,priorLift=-1;
+ rebuild(box);
  return {
+  rebuild,
   size(w,h,dpr){renderer.setPixelRatio(dpr);renderer.setSize(w,h,false)},
   render({yaw,pitch,zoom,stage,lift,aim,width,height,ratio,buffer}){
    const hh=height/zoom*.5;
@@ -290,7 +342,9 @@ function software(canvas,boxes){
  const surface=document.createElement('canvas'),ctx=surface.getContext('2d');
  const light=new T.Vector3(-13,21,9).normalize();
  const shapes={box:new T.BoxGeometry(),point:new T.ConeGeometry(.6,1,5),shrub:new T.IcosahedronGeometry(.5,0)};
- const parts=boxes.map(part=>{
+ let parts;
+ function rebuild(list){
+ parts=list.map(part=>{
   const {x,y,z,w,h,d,a,b,c,material,shade,geometry}=part;
   const shape=shapes[geometry],obj=new T.Object3D();
   obj.position.set(x,y,z);obj.scale.set(w,h,d);obj.rotation.set(a,b,c,'YXZ');obj.updateMatrix();
@@ -311,6 +365,8 @@ function software(canvas,boxes){
   }
   return {level:part.level,mode:part.mode,verts,faces,isGlass,proj:new Float32Array(verts.length*3)};
  }).sort((a,b)=>a.isGlass-b.isGlass);
+ priorStage=-1;
+ }
  const makeView=(yaw,pitch)=>{
   const c=Math.cos(yaw),s=Math.sin(yaw),v=Math.cos(pitch),t=Math.sin(pitch);
   return [[c,0,-s],[s*t,-v,c*t],[s*v,t,c*v]];
@@ -405,7 +461,9 @@ function software(canvas,boxes){
   pen.imageSmoothingQuality=still?'high':'low';
   pen.drawImage(surface,0,0,width,height);
  }
+ rebuild(boxes);
  return {
+  rebuild,
   size(w,h,dpr){scale=dpr;canvas.width=w*dpr;canvas.height=h*dpr;pen.setTransform(dpr,0,0,dpr,0,0)},
   render(state){latest=state;clearTimeout(timer);paint(state,false);timer=setTimeout(()=>paint(latest,true),190)}
  };
@@ -415,7 +473,8 @@ export function start(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let canvas=document.createElement('canvas');
  canvas.setAttribute('aria-hidden','true');
- const geometry=design();
+ let config=preferences();
+ const geometry=design(config);
  let engine;
  try{
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
@@ -426,6 +485,7 @@ export function start(){
  let width=0,height=0,mult=1,visible=true,last=0,frame=0,turn=false,stage=2;
  const baseYaw=.64,baseTilt=.33;
  let yaw=baseYaw,pitch=baseTilt,lift=0,aim=3.35,goalLift=0,goalAim=3.35,goalPitch=pitch;
+ const sharedView=new URL(location.href).searchParams.has('design');
  const pointers=new Map();
  let distance=0;
  function size(){
@@ -441,24 +501,28 @@ export function start(){
   const approach=(a,b)=>Math.abs(a-b)<.002?b:a+(b-a)*f;
   lift=approach(lift,goalLift);aim=approach(aim,goalAim);pitch=approach(pitch,goalPitch);
   const slim=width<650;
-  const usable=Math.max(100,height-(slim?68:73));
+  const usable=Math.max(100,height-(slim?73:78));
   const radius=12.56;
-  const heightBound=(8.9+lift*4)*Math.cos(pitch)+radius*2*Math.sin(pitch);
+  const heightBound=(houseHeight()+lift*2*config.floors)*Math.cos(pitch)+radius*2*Math.sin(pitch);
   const zoom=mult*Math.min(width/26.1,usable/Math.min(32,Math.max(14,heightBound*.98)));
-  engine.render({yaw,pitch,zoom,stage,lift,aim,width,height,ratio:width/height,buffer:slim?-13:-24});
+  engine.render({yaw,pitch,zoom,stage,lift,aim,width,height,ratio:width/height,buffer:slim?-17:-24});
+  if(!$('#model-loader').hidden)$('#model-loader').hidden=true;
   if(turn||lift!==goalLift||aim!==goalAim||pitch!==goalPitch)redraw();
  }
  function redraw(){if(!frame&&visible)frame=requestAnimationFrame(render)}
  function setTurn(v){turn=v;auto.setAttribute('aria-pressed',String(v));redraw()}
  const stages=[...document.querySelectorAll('[data-stage]')];
- function choose(i){
+ function houseHeight(){return (config.floors===1?5.5:8.9)+(config.roof==='pitched'?2:0)}
+ function choose(i,keepCamera=false){
    stage=i;
    stages.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
-   $('#stage-text').textContent=descriptions[i];
-   goalLift=i===3?1.67:0;
-   goalAim=i===0?.03:3.35+goalLift*2;
-   goalPitch=i===0?.74:i===3?.33:i===1?.41:baseTilt;
-   mult=1;redraw();
+   goalLift=i===3?(config.floors===1?2.75:1.67):0;
+   goalAim=i===0?.03:houseHeight()*.45-.65+goalLift*config.floors;
+   if(!keepCamera){
+     goalPitch=i===0?.74:i===3?.33:i===1?.41:baseTilt;
+     mult=1;
+   }
+   redraw();
  }
  function zoom(change){mult=clamp(mult*change,.65,2.42);redraw()}
  function orbit(x,y){
@@ -466,8 +530,16 @@ export function start(){
   pitch=goalPitch=clamp(pitch+y*.007,.085,1.42);redraw();
  }
  function reset(){setTurn(false);yaw=baseYaw;choose(stage)}
- document.querySelector('#model').addEventListener('stageview',e=>choose(e.detail));
+ $('#model').addEventListener('stageview',e=>choose(e.detail));
+ $('#model').addEventListener('redesign',()=>{
+   config=preferences();
+   engine.rebuild(design(config));
+   choose(stage,true);
+   if(!reduced.matches)canvas.animate([{opacity:.74},{opacity:1}],{duration:310});
+ });
  choose(Number(document.querySelector('[data-stage][aria-pressed=true]').dataset.stage));
+ // Shared links open directly at the saved stage, even with software rendering.
+ lift=goalLift;aim=goalAim;pitch=goalPitch;
  $('#zoomin').onclick=()=>zoom(1.18);$('#zoomout').onclick=()=>zoom(1/1.18);
  $('#reset').onclick=reset;auto.onclick=()=>setTurn(!turn);
  function spacing(){
@@ -500,8 +572,7 @@ export function start(){
  new ResizeObserver(size).observe(host);
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)redraw()}).observe(viewer);
  size();
- $('#model-loader').hidden=true;
- if(!reduced.matches){
+ if(!reduced.matches&&!sharedView){
   yaw+=.285;
   let at,from=yaw,interrupted=false;
   const stop=()=>interrupted=true;

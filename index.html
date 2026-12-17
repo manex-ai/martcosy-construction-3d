@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#101214">
 <meta name="robots" content="noindex,nofollow">
 <title>Martcosy Construction · Builders in Harare &amp; Ruwa, Zimbabwe</title>
-<meta name="description" content="Explore a house in 3D, see Martcosy construction projects across Zimbabwe and get a quote for your home, commercial building or civil works. Based in Ruwa since 2003.">
+<meta name="description" content="Customise a home in 3D, see Martcosy construction projects across Zimbabwe and get a quote for your home, commercial building or civil works. Based in Ruwa since 2003.">
 <meta property="og:title" content="Martcosy Construction · Building Zimbabwe">
-<meta property="og:description" content="Explore a house in 3D from its foundation to the finished home.">
+<meta property="og:description" content="Choose a roof, exterior and number of storeys. Share your 3D concept with Martcosy for a quote.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/finished.webp" fetchpriority="high">
 <link rel="preload" as="font" href="fonts/anton.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="site.js?v=2"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
@@ -23,7 +23,7 @@
    <a class="brand" href="#home" aria-label="Martcosy Construction home"><img src="mark.svg" width="52" height="44" alt=""><span>MARTCOSY<small>CONSTRUCTION</small></span></a>
    <nav id="primary" aria-label="Main">
     <a href="#home" aria-current="location">Home</a>
-    <a href="#model" class="mobile-model">Explore in 3D</a>
+    <a href="#model" class="mobile-model">3D Planner</a>
     <a href="#services">Services</a>
     <a href="#projects">Projects</a>
     <a href="#about">About</a>
@@ -48,34 +48,31 @@
       <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Ruwa, Zimbabwe <b> / </b> Est. 2003</p>
       <h1 id="home-h"><span>Building</span> <span>Zimbabwe<span class="accent">.</span></span></h1>
       <p class="intro">Residential, commercial and industrial construction across Zimbabwe, from foundations to finishes.</p>
-      <div class="cta"><a href="#model" class="btn orange model-link"><svg class="ic"><use href="icons.svg#cube"/></svg>Explore in 3D</a><a href="#projects" class="btn ghost">View Projects</a></div>
+      <div class="cta"><a href="#model" class="btn orange model-link"><svg class="ic"><use href="icons.svg#cube"/></svg>Plan in 3D</a><a href="#projects" class="btn ghost">View Projects</a></div>
     </div>
     <div class="hero-base">
-      <a href="#model" class="scroll-link" aria-label="Scroll to explore in 3D"><span class="mouse" aria-hidden="true"></span><span>Scroll to explore</span></a>
+      <button class="film" id="film" aria-label="Watch the build">
+        <span class="play-circle"><svg class="ic"><use href="icons.svg?v=2#play"/></svg></span>
+        <span id="film-label">Watch the build</span>
+      </button>
       <div class="views" role="group" aria-label="Architectural concept views">
        <div class="view-copy"><span>Concept view</span><strong id="mode-name" aria-live="polite">Finished</strong></div>
-       <button class="view" data-mode="finished" aria-label="Show finished concept" aria-pressed="true"><img src="assets/finished-small.webp" alt=""></button>
-       <button class="view" data-mode="structure" aria-label="Show structure concept" aria-pressed="false"><img src="assets/structure-small.webp" alt=""></button>
        <button class="view" data-mode="blueprint" aria-label="Show blueprint concept" aria-pressed="false"><img src="assets/blueprint-small.webp" alt=""></button>
+       <button class="view" data-mode="structure" aria-label="Show structure concept" aria-pressed="false"><img src="assets/structure-small.webp" alt=""></button>
+       <button class="view" data-mode="finished" aria-label="Show finished concept" aria-pressed="true"><img src="assets/finished-small.webp" alt=""></button>
       </div>
     </div>
   </div>
-  <aside id="feature" hidden><button aria-label="Close detail" class="x"><svg class="ic"><use href="icons.svg#cross"/></svg></button><h3></h3><p></p></aside>
+  <div id="progress" hidden></div>
+  <aside id="feature" hidden><button aria-label="Close detail" class="x"><svg class="ic"><use href="icons.svg#cross"/></svg></button><h3></h3><p></p><button id="detail-quote">Ask about this feature</button></aside>
  </section>
  <section class="model" id="model" aria-labelledby="model-h">
   <div class="wrap model-grid">
-    <div class="model-info">
-      <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Interactive concept</p>
-      <h2 id="model-h">Inside the build<span class="accent">.</span></h2>
-      <p class="lead">Take the house apart, layer by layer.</p>
-      <div class="stage-list" role="group" aria-label="3D construction phase">
-        <button data-stage="0" aria-pressed="false"><svg class="ic"><use href="icons.svg#slab"/></svg>Foundation</button>
-        <button data-stage="1" aria-pressed="false"><svg class="ic"><use href="icons.svg#frame"/></svg>Structure</button>
-        <button data-stage="2" aria-pressed="true"><svg class="ic"><use href="icons.svg#cube"/></svg>Finished</button>
-        <button data-stage="3" aria-pressed="false"><svg class="ic"><use href="icons.svg#layers"/></svg>Exploded</button>
-      </div>
-      <p id="stage-text" aria-live="polite">Glass panels, timber screens and a stone chimney complete this two-storey home.</p>
-    </div>
+   <div class="planner-head">
+     <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>3D home planner</p>
+     <h2 id="model-h">Plan your build<span class="accent">.</span></h2>
+   </div>
+   <div class="model-studio">
     <div class="viewer" id="viewer">
      <div id="render" role="group" tabindex="0" aria-label="Interactive 3D house. Drag or use arrow keys to rotate. Use plus and minus to zoom."></div>
      <div id="model-loader"><img src="mark.svg" alt="" width="42">Preparing 3D model</div>
@@ -88,6 +85,50 @@
      </div>
      <span class="vhelp"><svg class="ic"><use href="icons.svg#rotate"/></svg><span>Drag to rotate</span></span>
     </div>
+    <div class="stage-list" role="group" aria-label="3D construction view">
+      <button data-stage="0" aria-pressed="false"><svg class="ic"><use href="icons.svg#slab"/></svg>Foundation</button>
+      <button data-stage="1" aria-pressed="false"><svg class="ic"><use href="icons.svg#frame"/></svg>Structure</button>
+      <button data-stage="2" aria-pressed="true"><svg class="ic"><use href="icons.svg#cube"/></svg>Finished</button>
+      <button data-stage="3" aria-pressed="false"><svg class="ic"><use href="icons.svg#layers"/></svg>Exploded</button>
+    </div>
+    <p id="stage-text" aria-live="polite">The finished concept shows the roof, glazing and exterior materials.</p>
+   </div>
+   <div id="choices">
+     <div class="choice" role="group" aria-label="Storeys">
+       <span>Storeys</span>
+       <div>
+        <button data-floors="1" aria-pressed="false"><svg class="ic"><use href="icons.svg?v=2#low"/></svg>Single</button>
+        <button data-floors="2" aria-pressed="true"><svg class="ic"><use href="icons.svg?v=2#high"/></svg>Double</button>
+       </div>
+     </div>
+     <div class="choice" role="group" aria-label="Roof style">
+       <span>Roof style</span>
+       <div>
+        <button data-roof="flat" aria-pressed="true"><svg class="ic"><use href="icons.svg?v=2#flat"/></svg>Flat</button>
+        <button data-roof="pitched" aria-pressed="false"><svg class="ic"><use href="icons.svg?v=2#pitched"/></svg>Pitched</button>
+       </div>
+     </div>
+     <div class="choice" role="group" aria-label="Exterior finish">
+       <span>Exterior finish</span>
+       <div>
+        <button data-finish="sand" aria-pressed="true"><i></i>Sand</button>
+        <button data-finish="brick" aria-pressed="false"><i></i>Brick</button>
+        <button data-finish="slate" aria-pressed="false"><i></i>Slate</button>
+       </div>
+     </div>
+     <label class="scope" for="scope">Work to quote
+      <select id="scope">
+       <option value="home">Complete home</option>
+       <option value="base">Foundations only</option>
+       <option value="shell">Structural shell and roof</option>
+       <option value="finish">Finish an existing shell</option>
+      </select>
+     </label>
+     <div class="planner-actions">
+      <button class="btn orange" id="plan-quote"><svg class="ic"><use href="icons.svg#quote"/></svg>Get my quote</button>
+      <button id="share-plan" title="Copy design link"><svg class="ic"><use href="icons.svg#link"/></svg><span>Copy design link</span></button>
+     </div>
+   </div>
   </div>
  </section>
  <section id="services" class="light section">
@@ -147,22 +188,33 @@
   <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Martcosy Construction</p>
   <h2 id="quote-title">Get a quote<span class="accent">.</span></h2>
   <form id="brief">
+   <div id="attached" hidden><div><b id="att-title"></b><p id="att-details"></p></div><button type="button" id="att-remove" aria-label="Remove reference" title="Remove reference"><svg class="ic"><use href="icons.svg#cross"/></svg></button></div>
    <label>Your name<input name="fullName" autocomplete="name" placeholder="Full name" required maxlength="100" pattern=".*\S.*"></label>
-   <label>Project type<select name="service" required><option value="">Select a service</option></select></label>
+   <label id="service-label">Project type<select name="service" required><option value="">Select a service</option></select></label>
    <label>Site location<input name="location" placeholder="Suburb and town" required maxlength="150" pattern=".*\S.*"></label>
-   <label>Project details <small>(optional)</small><textarea name="details" placeholder="Approximate size, timing or plans you have ready" rows="3" maxlength="950"></textarea></label>
-   <div class="send-row">
-    <button class="btn orange" type="submit" value="wa"><svg class="ic"><use href="icons.svg#wa"/></svg>WhatsApp</button>
-    <button class="btn line" type="submit" value="email"><svg class="ic"><use href="icons.svg#mail"/></svg>Email</button>
+   <div id="house-fields" hidden>
+    <label>Bedrooms<select name="bedrooms"><option value="">Undecided</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+    <label>House plans<select name="plans"><option value="">Choose status</option><option>Need advice</option><option>In progress</option><option>Ready to share</option></select></label>
    </div>
-   <p class="hint">Review your request in WhatsApp or your email app before sending.</p>
-   <div id="draft" hidden><p>Your request is ready. If the app didn’t open, copy it and send it to the team.</p><button type="button" id="copy-brief">Copy request</button></div>
+   <label>Project details <small>(optional)</small><textarea name="details" placeholder="Approximate size, timing or plans you have ready" rows="2" maxlength="950"></textarea></label>
+   <button class="btn orange" type="submit">Review request</button>
+   <p class="hint">Check your message, then send it by WhatsApp or email.</p>
   </form>
+  <div id="review" hidden>
+   <p id="draft" tabindex="-1"></p>
+   <div class="send-row">
+    <a class="btn orange" id="wa-send" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="icons.svg#wa"/></svg>WhatsApp</a>
+    <a class="btn line" id="mail-send"><svg class="ic"><use href="icons.svg#mail"/></svg>Email</a>
+   </div>
+   <div class="draft-actions"><button id="edit-brief">Edit details</button><button id="copy-brief">Copy request</button></div>
+   <p class="hint">Choose an app and press send there to reach Martcosy.</p>
+  </div>
  </div>
 </dialog>
 <dialog id="lightbox" aria-labelledby="light-title">
  <button class="x" data-dismiss aria-label="Close photograph"><svg class="ic"><use href="icons.svg#cross"/></svg></button>
  <figure><img id="light-image" alt=""><figcaption><div><span id="light-category"></span><h3 id="light-title"></h3></div><div class="paging"><button class="tool" aria-label="Previous photograph" id="prev"><svg class="ic"><use href="icons.svg#prev"/></svg></button><button class="tool" aria-label="Next photograph" id="next"><svg class="ic"><use href="icons.svg#next"/></svg></button></div></figcaption></figure>
+ <button id="similar" class="btn orange">Quote a similar project</button>
 </dialog>
 </body>
 </html>
