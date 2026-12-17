@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="cube"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="quote"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="grid"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="plus"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol viewBox="0 0 24 24" id="minus"><path d="M4 12h16"/></symbol>
+<symbol viewBox="0 0 24 24" id="next"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="prev"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="loc"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol viewBox="0 0 24 24" id="expand"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="shrink"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="rotate"><path d="M6 8c-2.4.9-4 2.3-4 4 0 3 4.5 5.2 10 5.2S22 15 22 12c0-1.7-1.6-3.1-4-4m-8 6 3.2 3.2-3.2 3.3"/><circle cx="12" cy="7" r="3"/></symbol>
+<symbol viewBox="0 0 24 24" id="reset"><path d="M3 11a9 9 0 1 1 2.4 7M3 5v6h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="layers"><path d="m12 2 10 5-10 5L2 7zm10 10-10 5-10-5m20 5-10 5-10-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="slab"><path d="m2 10 10-5 10 5v4l-10 5-10-5zM2 10l10 5 10-5m-10 5v4"/></symbol>
+<symbol viewBox="0 0 24 24" id="frame"><path d="m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10m-9-10 9 5 9-5M8 10v10m8-10v10"/></symbol>
+<symbol viewBox="0 0 24 24" id="home"><path d="M3 21V8l14-5v18M1.5 21h21M17 9l4 2v10M7 21v-7h6v7M7 10l6-2"/></symbol>
+<symbol viewBox="0 0 24 24" id="office"><path d="M4 22V3h11v19m0-12h5v12M2 22h20M8 7h3m-3 4h3m-3 4h3m-3 4h3"/></symbol>
+<symbol viewBox="0 0 24 24" id="industry"><path d="M2 21V8l10-5 10 5v13zM6 21V11h12v10M6 14h12m-12 3h12"/></symbol>
+<symbol viewBox="0 0 24 24" id="steel"><path d="M4 3h16v4h-6v10h6v4H4v-4h6V7H4z"/></symbol>
+<symbol viewBox="0 0 24 24" id="reno"><path d="M3 3h15v6H3zM18 6h3v6l-10 2v3m-2 0h4v5H9z"/></symbol>
+<symbol viewBox="0 0 24 24" id="civil"><path d="M2 21h20m-20-5h20M3 16V5m18 11V5M8 16v-5m8 5v-5M3 7q9 10 18 0"/></symbol>
+<symbol viewBox="0 0 24 24" id="wa"><path d="M4 17a9.7 9.7 0 1 1 3.6 3.5L2 22z"/><path fill="currentColor" stroke="none" d="M8.3 6.8c-.6 0-1.7 1.2-1.7 2.7 0 1.6 1.5 3.6 2.6 4.8 2.1 2.2 4.7 3.1 6.2 2.9 1-.1 2.3-1.1 2.3-2.4 0-.3-.2-.5-.4-.6l-2.4-1.1c-.3-.2-.5-.1-.7.1l-1.1 1.3c-.2.2-.4.1-.6 0-1.5-.7-2.4-1.6-3.2-3-.1-.2 0-.4.1-.5l.9-1.1c.2-.2.1-.4 0-.6L9.4 7c-.1-.2-.4-.3-1.1-.2Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="link"><path d="m10 13 4-4m-4-2 3.5-3.5a5 5 0 1 1 7 7L17 14m-10-4-3.5 3.5a5 5 0 1 0 7 7L14 17"/></symbol>
+<symbol viewBox="0 0 24 24" id="mail"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 6 10 7 10-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="phone"><path d="M7 2H4a2 2 0 0 0-2 2 20 20 0 0 0 18 18 2 2 0 0 0 2-2v-3l-6-2-2 2a16 16 0 0 1-7-7l2-2-2-6Z"/></symbol>
+</svg>
