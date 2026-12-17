@@ -5,6 +5,10 @@ const icon=(name)=>'<svg class="ic" aria-hidden="true"><use href="icons.svg#'+na
 const header=$('header'),menu=$('.menu'),nav=$('nav'),sections=$$('main>section');
 const isSmall=matchMedia('(max-width:940px)');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+// Leave an incoming fragment to the browser. Smooth scrolling is for in-page actions only.
+document.addEventListener('click',e=>{
+ if(e.target.closest('a[href^="#"]'))document.documentElement.classList.add('in-page');
+},true);
 function setMenu(open){
   header.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
@@ -419,5 +423,5 @@ if(preset&&/^[12]-(flat|pitched)-(sand|slate|brick)-(home|base|shell|finish)-[0-
  const values=preset.split('-');
  configKeys.forEach((key,i)=>setChoice(key,values[i]));
  scope.value=values[3];hasPlan=true;requestStage(Number(values[4]));
- if(location.hash==='#model')window.addEventListener('load',()=>model.scrollIntoView({block:'start',behavior:'instant'}),{once:true});
+
 }else caption();

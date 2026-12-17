@@ -1,6 +1,6 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Anton;src:url(fonts/anton.woff2) format('woff2');font-weight:400;font-display:swap}
-:root{--orange:#ff721e;--ink:#111416;--light:#f7f8f8;--muted:#bfc2c5;--line:#ffffff30;--pad:clamp(1.4rem,5.75vw,8.5rem);--nav:clamp(4.875rem,6.6vw,6.75rem);--max:1600px;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) - 2px)}
+:root{--orange:#ff721e;--ink:#111416;--light:#f7f8f8;--muted:#bfc2c5;--line:#ffffff30;--pad:clamp(1.4rem,5.75vw,8.5rem);--nav:clamp(4.875rem,6.6vw,6.75rem);--max:1600px;color-scheme:dark;scroll-padding-top:calc(var(--nav) - 2px)}
 *{box-sizing:border-box}
 body{margin:0;font-family:Manrope,Arial,sans-serif;font-weight:500;background:#111416;color:#fff;font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,figure{margin:0}
@@ -326,6 +326,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #dd5000;outline-offset
  .full .tool{width:2.32rem;height:2.32rem}
  .full .vhelp{bottom:0;top:auto}
 }
+@media(prefers-reduced-motion:no-preference){:root.in-page{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;animation-iteration-count:1!important}
